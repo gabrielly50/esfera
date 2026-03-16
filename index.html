@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade: Esfera Interativa</title>
+    <style>
+        /* Centralizando a esfera na tela */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #1a1a1a; /* Fundo escuro para destacar a esfera */
+            font-family: Arial, sans-serif;
+        }
+
+        /* Estilização da Esfera */
+        .esfera {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%; /* Torna o elemento circular */
+            cursor: pointer;
+            
+            /* Efeito inicial: Azul com profundidade (radial-gradient) */
+            background: radial-gradient(circle at 75px 75px, #5cabff, #000);
+            
+            /* Sombra suave abaixo da esfera */
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.8);
+            
+            /* Transição suave para a troca de cores */
+            transition: background 0.4s ease-out;
+        }
+
+        /* Texto opcional */
+        .instrucao {
+            position: absolute;
+            bottom: 50px;
+            color: white;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="esfera" id="minhaEsfera"></div>
+    <p class="instrucao">Passe o mouse na esfera!</p>
+
+    <script>
+        const esfera = document.getElementById('minhaEsfera');
+
+        // Função para gerar uma cor hexadecimal aleatória
+        function gerarCorAleatoria() {
+            const letras = '0123456789ABCDEF';
+            let cor = '#';
+            for (let i = 0; i < 6; i++) {
+                cor += letras[Math.floor(Math.random() * 16)];
+            }
+            return cor;
+        }
+
+        // Evento que dispara quando o mouse entra na área da esfera
+        esfera.addEventListener('mouseenter', () => {
+            const novaCor = gerarCorAleatoria();
+            
+            /* Atualizamos o background mantendo o radial-gradient 
+               para que ela não perca o aspecto de esfera 3D.
+            */
+            esfera.style.background = `radial-gradient(circle at 75px 75px, ${novaCor}, #000)`;
+        });
+    </script>
+
+</body>
+</html>
